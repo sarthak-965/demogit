@@ -1,41 +1,83 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Student Table</title>
+    <title>Student Table Updated</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin: auto;
+            width: 60%;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid black;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+    </style>
+
 </head>
 <body>
 
-<h2>Student Details</h2>
-<div id="myID"></div>
+<h2>Student Information Table</h2>
+
+<div id="tableData"></div>
 
 <script>
-function Student(arr) {
-    var out = "";
-    var i;
 
-    out += "<table border='1' cellpadding='8'>";
-    out += "<tr><th>Roll No</th><th>Name</th><th>City</th></tr>";
+function showStudents(data) {
 
-    for (i = 0; i < arr.length; i++) {
-        out += "<tr><td>" + arr[i].roll_no +
-               "</td><td>" + arr[i].name +
-               "</td><td>" + arr[i].city +
-               "</td></tr>";
+    var text = "";
+
+    text += "<table>";
+    text += "<tr><th>Roll No</th><th>Name</th><th>City</th><th>Age</th></tr>";
+
+    for (var i = 0; i < data.length; i++) {
+
+        text += "<tr>";
+        text += "<td>" + data[i].roll_no + "</td>";
+        text += "<td>" + data[i].name + "</td>";
+        text += "<td>" + data[i].city + "</td>";
+        text += "<td>" + data[i].age + "</td>";
+        text += "</tr>";
+
     }
 
-    out += "</table>";
-    document.getElementById("myID").innerHTML = out;
+    text += "</table>";
+
+    document.getElementById("tableData").innerHTML = text;
 }
 
-// JSON data
+
+// New JSON Data
+
 var students = [
-    { roll_no: 1, name: "Jin", city: "Mumbai" },
-    { roll_no: 2, name: "Saak", city: "Pune" },
-    { roll_no: 3, name: "Prach", city: "Delhi" }
+
+    { roll_no: 101, name: "Aaryan", city: "Mumbai", age: 19 },
+    { roll_no: 102, name: "Sarthak", city: "Pune", age: 20 },
+    { roll_no: 103, name: "kaushik ", city: "Delhi", age: 21 },
+    { roll_no: 104, name: "aanchal", city: "Nagpur", age: 19 }
+
 ];
 
-// function call
-Student(students);
+
+// Function call
+
+showStudents(students);
+
 </script>
 
 </body>
